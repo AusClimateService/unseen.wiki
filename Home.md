@@ -1,0 +1,52 @@
+## Relevant code and packages
+
+- https://github.com/dougiesquire/unseen_bushfires
+- [ClimPred](https://climpred.readthedocs.io/en/stable/)
+
+## Relevant papers
+
+- Kelder, T., Müller, M., Slater, L.J. et al. Using UNSEEN trends to detect decadal changes in 100-year precipitation extremes. npj Clim Atmos Sci 3, 47 (2020). https://doi.org/10.1038/s41612-020-00149-4
+- Thompson, V., Dunstone, N.J., Scaife, A.A. et al. High risk of unprecedented UK rainfall in the current climate. Nat Commun 8, 107 (2017). https://doi.org/10.1038/s41467-017-00275-3
+
+## Data for playing around
+
+Project `xv83` on NCI (zarr format)
+
+## Processing steps
+
+### Step 1: Pre-processing
+
+* Data extraction (for examples see Dougie's `prepare*.ipynb` files)
+* Region extraction (using [regionmask](https://regionmask.readthedocs.io/en/stable/))
+* Index calculation (possibly with ability to pass a custom function)
+* Bias correction (additive or multiplicative method)
+
+```python
+get_data(files, region)
+get_index()
+bias_correct(model_data, obs_data, method="additive")
+```
+
+Some of these functions might need to write to file,
+because dask gets confused if many operations pile up.
+Outputs are typically a single zipped zarr file. 
+
+### Step 2: Fidelity testing
+
+Returns a mask (to remove gird points that fail the test) or a test statistic/s for each grid point corresponding to different alpha levels (e.g. 0.99, 0.95) that a mask could be created from.
+
+Dougie's paper applies the Kolmogorov–Smirnov test (the 1D function comes from SciPy, the 2D he wrote himself) and other papers apply the Multiple-ooment test (1D only). 
+
+An issue is data selection where you want the same number of samples for each lead time (e.g. for a dataset where 10-year forecasts are initiated every year from 2005-2020, you don't get full overlap until 2014). Dougie has written a function `stack_super_ensemble` to subset the overlap data, but it's inefficient.
+
+```python
+ks_test_1d()
+ks_test_2d()
+moment_test()
+```
+
+### Step 3: The easier stuff
+
+i.e. counting to determine the likelihood of a particular event.
+
+
