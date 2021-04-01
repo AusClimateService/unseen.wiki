@@ -10,7 +10,7 @@
 
 ## Data for playing around
 
-Project `xv83` on NCI (zarr format)
+Project `xv83` on NCI (zarr format), e.g: `/g/data/xv83/ds0092/CAFE/forecasts/f6/WIP/c5-d60-pX-f6-19891101/ZARR/`
 
 ## Processing steps
 
