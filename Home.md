@@ -10,7 +10,12 @@
 
 ## Data for playing around
 
-Project `xv83` on NCI (zarr format), e.g: `/g/data/xv83/ds0092/CAFE/forecasts/f6/WIP/c5-d60-pX-f6-19891101/ZARR/`
+Project `xv83` on NCI (zarr format), e.g:  
+`/g/data/xv83/ds0092/CAFE/forecasts/f6/WIP/c5-d60-pX-f6-19841101/ZARR/atmos_isobaric_daily.zarr.zip`
+
+The control run that the simulation branched from (`c5`), data assimilation method (`d60`), perturbation method (`pX`) are indicated. They are the defining features of the `f5` dataset.
+
+The `f5` dataset has 10 ensemble members and was run over a longer period of time, whereas `f6` has 96 members over a shorter period. 
 
 ## Processing steps
 
