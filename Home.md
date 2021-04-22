@@ -54,4 +54,19 @@ moment_test()
 
 i.e. counting to determine the likelihood of a particular event.
 
+## Development notes
+
+A common operation involves taking observational datasets and
+converting the time axis to a dual initial date / lead time coordinate.
+This basically involves duplicating the data via overlapping windows,
+which is analogous to a process in image processing (to make images more blurry)
+called [patch extraction](https://realpython.com/numpy-array-programming/).
+You can use either [`skimage.util.view_as_windows`](https://scikit-image.org/docs/dev/api/skimage.util.html#view-as-windows)
+or [`numpy.lib.stride_tricks.sliding_window_view`](https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html)
+but the latter doesn't seem to be available with the latest version of `numpy`
+and also doesn't have a `step` option like the scikit-image function.
+
+
+
+
 
