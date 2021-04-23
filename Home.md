@@ -56,6 +56,8 @@ i.e. counting to determine the likelihood of a particular event.
 
 ## Development notes
 
+#### Patch extraction
+
 A common operation involves taking observational datasets and
 converting the time axis to a dual initial date / lead time coordinate.
 This basically involves duplicating the data via overlapping windows,
@@ -64,7 +66,16 @@ called [patch extraction](https://realpython.com/numpy-array-programming/).
 You can use either [`skimage.util.view_as_windows`](https://scikit-image.org/docs/dev/api/skimage.util.html#view-as-windows)
 or [`numpy.lib.stride_tricks.sliding_window_view`](https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html).
 The latter doesn't seem to be available with the latest version of `numpy`,
-but is has been implemented as
+but it has been implemented as
 [`dask.array.overlap.sliding_window_view`](https://docs.dask.org/en/latest/_modules/dask/array/overlap.html).
+
+A more convenient option might be
+[`xarray.core.rolling.DataArrayRolling.construct`](http://xarray.pydata.org/en/stable/generated/xarray.core.rolling.DataArrayRolling.construct.html)?
+
+#### Making functions dask-aware
+
+Use `apply_ufunc`. Here's some examples:
+- https://github.com/dougiesquire/xspharm/  
+- https://github.com/dougiesquire/xeof/
 
 
