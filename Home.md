@@ -62,11 +62,9 @@ This basically involves duplicating the data via overlapping windows,
 which is analogous to a process in image processing (to make images more blurry)
 called [patch extraction](https://realpython.com/numpy-array-programming/).
 You can use either [`skimage.util.view_as_windows`](https://scikit-image.org/docs/dev/api/skimage.util.html#view-as-windows)
-or [`numpy.lib.stride_tricks.sliding_window_view`](https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html)
-but the latter doesn't seem to be available with the latest version of `numpy`
-and also doesn't have a `step` option like the scikit-image function.
-
-
-
+or [`numpy.lib.stride_tricks.sliding_window_view`](https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html).
+The latter doesn't seem to be available with the latest version of `numpy`,
+but is has been implemented as
+[`dask.array.overlap.sliding_window_view`](https://docs.dask.org/en/latest/_modules/dask/array/overlap.html).
 
 
