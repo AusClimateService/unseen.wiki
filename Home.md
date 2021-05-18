@@ -1,6 +1,7 @@
 ## Relevant code and packages
 
 - https://github.com/dougiesquire/unseen_bushfires
+- https://github.com/dougiesquire/hydro_tasmania/tree/main/2020
 - [ClimPred](https://climpred.readthedocs.io/en/stable/)
 
 ## Relevant papers
