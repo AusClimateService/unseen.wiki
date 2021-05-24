@@ -64,14 +64,64 @@ converting the time axis to a dual initial date / lead time coordinate.
 This basically involves duplicating the data via overlapping windows,
 which is analogous to a process in image processing (to make images more blurry)
 called [patch extraction](https://realpython.com/numpy-array-programming/).
-You can use either [`skimage.util.view_as_windows`](https://scikit-image.org/docs/dev/api/skimage.util.html#view-as-windows)
-or [`numpy.lib.stride_tricks.sliding_window_view`](https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html).
-The latter doesn't seem to be available with the latest version of `numpy`,
-but it has been implemented as
-[`dask.array.overlap.sliding_window_view`](https://docs.dask.org/en/latest/_modules/dask/array/overlap.html).
+There are implementations available as part of
+skimage ([`skimage.util.view_as_windows`](https://scikit-image.org/docs/dev/api/skimage.util.html#view-as-windows)),
+numpy ([`numpy.lib.stride_tricks.sliding_window_view`](https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html)),
+dask ([`dask.array.overlap.sliding_window_view`](https://docs.dask.org/en/latest/_modules/dask/array/overlap.html))
+and xarray ([`xarray.core.rolling`](http://xarray.pydata.org/en/stable/generated/xarray.DataArray.rolling.html)).
 
-A more convenient option might be
-[`xarray.core.rolling.DataArrayRolling.construct`](http://xarray.pydata.org/en/stable/generated/xarray.core.rolling.DataArrayRolling.construct.html)?
+#### Data selection using multi-indexes
+
+For many analyses we ultimately want to reduce all the non-spatial dimensions down to one single dimension.
+For example, this array, 
+
+```
+ds_cafe
+
+Dimensions:    (ensemble: 96, init_date: 4, lat: 17, lead_time: 3650, lon: 17)
+Coordinates:
+  * ensemble   (ensemble) int64 1 2 3 4 5 6 7 8 9 ... 88 89 90 91 92 93 94 95 96
+  * init_date  (init_date) datetime64[ns] 1990-11-01 1991-11-01 ... 1993-11-01
+  * lat        (lat) float64 -43.48 -41.46 -39.44 ... -15.17 -13.15 -11.12
+  * lead_time  (lead_time) int64 0 1 2 3 4 5 6 ... 3644 3645 3646 3647 3648 3649
+  * lon        (lon) float64 113.8 116.2 118.8 121.2 ... 146.2 148.8 151.2 153.8
+    time       (lead_time, init_date) datetime64[ns] dask.array<chunksize=(3650, 4), meta=np.ndarray>
+Data variables:
+    precip     (init_date, lead_time, ensemble, lat, lon) float64 dask.array<chunksize=(1, 50, 96, 17, 17), meta=np.ndarray>
+```
+
+would simply become `(lat, lon, sample)`,
+where `sample` is a `MultiIndex`
+with related `ensemble`, `init_date` and `lead_time` coordinate values.   
+
+```
+ds_stacked = ds_cafe.stack({'sample': ['ensemble', 'init_date', 'lead_time']})
+ds_stacked
+
+Dimensions:    (lat: 17, lon: 17, sample: 1401600)
+Coordinates:
+  * lat        (lat) float64 -43.48 -41.46 -39.44 ... -15.17 -13.15 -11.12
+  * lon        (lon) float64 113.8 116.2 118.8 121.2 ... 146.2 148.8 151.2 153.8
+    time       (sample) datetime64[ns] dask.array<chunksize=(1401600,), meta=np.ndarray>
+  * sample     (sample) MultiIndex
+  - ensemble   (sample) int64 1 1 1 1 1 1 1 1 1 1 ... 96 96 96 96 96 96 96 96 96
+  - init_date  (sample) datetime64[ns] 1990-11-01 1990-11-01 ... 1993-11-01
+  - lead_time  (sample) int64 0 1 2 3 4 5 6 ... 3644 3645 3646 3647 3648 3649
+Data variables:
+    precip     (lat, lon, sample) float64 dask.array<chunksize=(17, 17, 14600), meta=np.ndarray>
+```
+
+We can index (i.e. select and slice) the data using references to `ensemble`, `init_date`, `lead_time`, but not `time`,
+which is a bit of a limitation because the work around for time selection involves creating a boolean array
+the same size as the data array.
+
+I think this limitation will be overcome with the implementation of
+[flexible indexes](http://xarray.pydata.org/en/stable/roadmap.html#flexible-indexes).
+A [proposal](https://github.com/pydata/xarray/blob/master/design_notes/flexible_indexes_notes.md)
+has been developed for adding this feature and [work has started](https://github.com/pydata/xarray/projects/1)
+as part of the
+[xarray CZI grant](https://chanzuckerberg.com/eoss/proposals/xarray-multidimensional-labeled-arrays-and-datasets-in-python/).   
+
 
 #### Making functions dask-aware
 
