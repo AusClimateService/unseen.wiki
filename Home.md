@@ -57,6 +57,11 @@ i.e. counting to determine the likelihood of a particular event.
 
 ## Development notes
 
+#### Design choices
+
+Define functions that can be used to construct workflows in a Jupyter notebook
+or linked together in the `main()` function of Python scripts.
+
 #### Patch extraction
 
 A common operation involves taking observational datasets and
