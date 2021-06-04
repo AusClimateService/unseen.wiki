@@ -9,6 +9,11 @@
 - Kelder, T., Müller, M., Slater, L.J. et al. Using UNSEEN trends to detect decadal changes in 100-year precipitation extremes. npj Clim Atmos Sci 3, 47 (2020). https://doi.org/10.1038/s41612-020-00149-4
 - Thompson, V., Dunstone, N.J., Scaife, A.A. et al. High risk of unprecedented UK rainfall in the current climate. Nat Commun 8, 107 (2017). https://doi.org/10.1038/s41467-017-00275-3
 
+## Parallel processing
+
+https://coecms-training.github.io/parallel/dask-batch.html#dask-clients  
+https://opus.nci.org.au/display/~ajr900/3.2.1+Dask-JupyterLab+extension
+
 ## Data for playing around
 
 Project `xv83` on NCI (zarr format), e.g:  
