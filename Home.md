@@ -9,10 +9,26 @@
 - Kelder, T., Müller, M., Slater, L.J. et al. Using UNSEEN trends to detect decadal changes in 100-year precipitation extremes. npj Clim Atmos Sci 3, 47 (2020). https://doi.org/10.1038/s41612-020-00149-4
 - Thompson, V., Dunstone, N.J., Scaife, A.A. et al. High risk of unprecedented UK rainfall in the current climate. Nat Commun 8, 107 (2017). https://doi.org/10.1038/s41467-017-00275-3
 
-## Parallel processing
+## Parallel processing on NCI
 
-https://coecms-training.github.io/parallel/dask-batch.html#dask-clients  
-https://opus.nci.org.au/display/~ajr900/3.2.1+Dask-JupyterLab+extension
+A local Dask cluster can be setup as follows:
+```python
+from dask.distributed import Client, LocalCluster
+cluster = LocalCluster()
+client = Client(cluster)
+```
+
+You can set up a Dask cluster under the OpenOnDemand environment across multiple nodes using the cloud-based SLURM cluster.
+```python
+from dask.distributed import Client,Scheduler
+from dask_jobqueue import SLURMCluster
+cluster = SLURMCluster(cores=16, memory="31GB")
+client = Client(cluster)
+cluster.scale(cores=32)
+```
+
+You can also use [`climtas.nci.GadiClient()`](https://climtas.readthedocs.io/en/stable/nci.html#climtas.nci.GadiClient) following
+[these instructions](https://coecms-training.github.io/parallel/dask-batch.html#dask-clients).
 
 ## Data for playing around
 
