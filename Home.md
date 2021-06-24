@@ -3,6 +3,8 @@
 - https://github.com/dougiesquire/unseen_bushfires
 - https://github.com/dougiesquire/hydro_tasmania/tree/main/2020
 - [ClimPred](https://climpred.readthedocs.io/en/stable/)
+- [xks](https://github.com/dougiesquire/xks): xarray-compatible Kolmogorov-Smirnov testing in 1D and 2D
+- [ACS indices](https://github.com/AusClimateService/indices) 
 
 ## Relevant papers
 
@@ -43,34 +45,22 @@ The `f5` dataset has 10 ensemble members and was run over a longer period of tim
 
 ### Step 1: Pre-processing
 
-* Data extraction (for examples see Dougie's `prepare*.ipynb` files)
-* Region extraction (using [regionmask](https://regionmask.readthedocs.io/en/stable/))
-* Index calculation (possibly with ability to pass a custom function)
-* Bias correction (additive or multiplicative method)
+TODO:
+- I/O with netcdf
+- Temporal aggregation (e.g. annual, seasonal or monthly) is the tricky part of the preprocessing,
+because you need to decide how to handle/modify the lead_time coordinate
+- [xarray pad](http://xarray.pydata.org/en/stable/generated/xarray.DataArray.pad.html) for NaN filling
 
-```python
-get_data(files, region)
-get_index()
-bias_correct(model_data, obs_data, method="additive")
-```
-
-Some of these functions might need to write to file,
-because dask gets confused if many operations pile up.
-Outputs are typically a single zipped zarr file. 
 
 ### Step 2: Fidelity testing
 
 Returns a mask (to remove gird points that fail the test) or a test statistic/s for each grid point corresponding to different alpha levels (e.g. 0.99, 0.95) that a mask could be created from.
 
-Dougie's paper applies the Kolmogorov–Smirnov test (the 1D function comes from SciPy, the 2D he wrote himself) and other papers apply the Multiple-moment test (1D only). 
+Dougie's paper uses the Kolmogorov–Smirnov test statistic (the 1D function comes from SciPy, the 2D he wrote himself) to test the similarity between the observational and forecast distributions. Other papers apply the Multiple-moment test (1D only). It may be possible to use [xclim](https://xclim.readthedocs.io/en/stable/_modules/xclim/analog.html) for the KS test calculation. For a 1D KS test there's a formula to determine the confidence interval. For the 2D test you need to use bootstrapping to find the confidence interval (i.e. you take many sub-samples of the forecast data - each sub-sample has the same size as the observations - and calculate a KS value for each sub-sample). 
+
+Because all the ensemble members start from the same point, they are also correlated (i.e. not independent) for n lead times. For instance, lead times < 30 months might have a correlation higher than some threshold, so you'd would exclude all lead times < 30 months from your analysis. 
 
 An issue is data selection where you want the same number of samples for each lead time (e.g. for a dataset where 10-year forecasts are initiated every year from 2005-2020, you don't get full overlap until 2014). Dougie has written a function `stack_super_ensemble` to subset the overlap data, but it's inefficient.
-
-```python
-ks_test_1d()
-ks_test_2d()
-moment_test()
-```
 
 ### Step 3: The easier stuff
 
