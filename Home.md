@@ -50,13 +50,14 @@ TODO:
 - Temporal aggregation (e.g. annual, seasonal or monthly) is the tricky part of the preprocessing,
 because you need to decide how to handle/modify the lead_time coordinate
 - [xarray pad](http://xarray.pydata.org/en/stable/generated/xarray.DataArray.pad.html) for NaN filling
+- ClimPred has functions for (and a good explanation of) [verification alignment](https://climpred.readthedocs.io/en/stable/alignment.html)
 
 
 ### Step 2: Fidelity testing
 
 Returns a mask (to remove gird points that fail the test) or a test statistic/s for each grid point corresponding to different alpha levels (e.g. 0.99, 0.95) that a mask could be created from.
 
-Dougie's paper uses the Kolmogorov–Smirnov test statistic (the 1D function comes from SciPy, the 2D he wrote himself) to test the similarity between the observational and forecast distributions. Other papers apply the Multiple-moment test (1D only). It may be possible to use [xclim](https://xclim.readthedocs.io/en/stable/_modules/xclim/analog.html) for the KS test calculation once [this issue](https://github.com/Ouranosinc/xclim/issues/743) is resolved. For a 1D KS test there's a formula to determine the confidence interval. For the 2D test you need to use bootstrapping to find the confidence interval (i.e. you take many sub-samples of the forecast data - each sub-sample has the same size as the observations - and calculate a KS value for each sub-sample). 
+Dougie's paper uses the Kolmogorov–Smirnov test statistic (the 1D function comes from SciPy, the 2D he wrote himself) to test the similarity between the observational and forecast distributions. Other papers apply the Multiple-moment test (1D only). It may be possible to use [xclim](https://xclim.readthedocs.io/en/stable/_modules/xclim/analog.html) for the KS test calculation once [this issue](https://github.com/Ouranosinc/xclim/issues/743) is resolved, otherwise [xks](https://github.com/dougiesquire/xks) could be incorporated into this unseen package. For a 1D KS test there's a formula to determine the confidence interval. For the 2D test you need to use bootstrapping to find the confidence interval (i.e. you take many sub-samples of the forecast data - each sub-sample has the same size as the observations - and calculate a KS value for each sub-sample). 
 
 Because all the ensemble members start from the same point, they are also correlated (i.e. not independent) for n lead times. For instance, lead times < 30 months might have a correlation higher than some threshold, so you'd would exclude all lead times < 30 months from your analysis. 
 
