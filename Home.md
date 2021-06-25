@@ -49,6 +49,15 @@ TODO:
 - I/O with netcdf
 - Temporal aggregation (e.g. annual, seasonal or monthly) is the tricky part of the preprocessing,
 because you need to decide how to handle/modify the lead_time coordinate
+  - Resample frequencies 
+    - Y (annual, with date label being last day of year) 
+    - M (monthly, with date label being last day of month)
+    - Q-NOV (DJF, MAM, JJA, SON, with date label being last day of season)
+    - A-NOV (annual mean for Dec-Nov, date label being last day of the year)
+    - YS (annual, with date label being first day of the year)
+    - MS (monthly, with date label being first day of month)
+    - QS-DEC (DJF, MAM, JJA, SON, with date label being first day of season)
+    - AS-DEC (annual mean for Dec-Nov, with date label being first day of year)
 - [xarray pad](http://xarray.pydata.org/en/stable/generated/xarray.DataArray.pad.html) for NaN filling
 - ClimPred has functions for (and a good explanation of) [verification alignment](https://climpred.readthedocs.io/en/stable/alignment.html)
 
