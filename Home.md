@@ -32,14 +32,20 @@ cluster.scale(cores=32)
 You can also use [`climtas.nci.GadiClient()`](https://climtas.readthedocs.io/en/stable/nci.html#climtas.nci.GadiClient) following
 [these instructions](https://coecms-training.github.io/parallel/dask-batch.html#dask-clients).
 
-## Data for playing around
+## Data
 
-Project `xv83` on NCI (zarr format), e.g:  
+Project `xv83` on NCI (zarr format).
+
+There's a subset of the full dataset just for playing around at (for example):  
 `/g/data/xv83/ds0092/CAFE/forecasts/f6/WIP/c5-d60-pX-f6-19841101/ZARR/atmos_isobaric_daily.zarr.zip`
+
+The complete dataset is at `/g/data/xv83/dcfp/CAFE-f6` (don't use May start dates prior to 1987 as they are still running).  
 
 The control run that the simulation branched from (`c5`), data assimilation method (`d60`), perturbation method (`pX`) are indicated. They are the defining features of the `f5` dataset.
 
 The `f5` dataset has 10 ensemble members and was run over a longer period of time, whereas `f6` has 96 members over a shorter period. 
+
+
 
 ## Processing steps
 
