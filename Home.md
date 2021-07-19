@@ -1,3 +1,5 @@
+The package assists with going from a forecast dataset to a collection of valid, independent samples for assessment.
+
 ## Relevant code and packages
 
 - https://github.com/dougiesquire/unseen_bushfires
