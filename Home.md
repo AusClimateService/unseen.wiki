@@ -163,4 +163,6 @@ Use `apply_ufunc`. Here's some examples:
 - https://github.com/dougiesquire/xspharm/  
 - https://github.com/dougiesquire/xeof/
 
+## Paper ideas
 
+Apply UNSEEN to various large ensembles (and synthetic distributions) and try to figure out what size ensemble is needed for what problems. This will help isolate the particular usefulness of CAFE (it has the relative advantage of large sample size but poor resolution compared to Weather@Home).  
