@@ -47,6 +47,9 @@ The control run that the simulation branched from (`c5`), data assimilation meth
 
 The `f5` dataset has 10 ensemble members and was run over a longer period of time, whereas `f6` has 96 members over a shorter period. 
 
+#### Issues
+
+The CAFE monthly precipitation has listed units of kg/m2/s-1 but is actually the sum of the daily kg/m2/s-1 values.
 
 
 ## Processing steps
