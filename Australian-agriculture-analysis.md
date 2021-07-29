@@ -2,11 +2,13 @@
 
 The Australian Bureau of Agricultural and Resource Economics and Sciences (ABARES) defines a set of Australian broadacre zones and regions. (Download shapefiles [here](https://www.agriculture.gov.au/abares/research-topics/surveys/farm-survey-data).)
 
-[Here's an image](https://www.agriculture.gov.au/sites/default/files/images/ag-snapshot-2021-2-01.jpg)
-showing how vegetation maps onto the wheat/sheep region:
-
 From the ABARES regions we define three regions on the CAFE grid.
 See [`ag_regions.ipynb`](https://github.com/AusClimateService/unseen/blob/master/notebooks/ag_regions.ipynb).
+
+[Here's an image](https://www.agriculture.gov.au/sites/default/files/images/ag-snapshot-2021-2-01.jpg)
+showing how vegetation maps onto the wheat/sheep region.
+
+We could possibly produce a weighted average rainfall, which each grid point is weighted by the density of dryland cropping (for instance) in that grid point. Data about the predominant land use across Australia can be found at: https://doi.org/10.25814/aqjw-rq15
 
 ## Variables of interest
 
