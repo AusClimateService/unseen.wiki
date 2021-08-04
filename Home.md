@@ -2,11 +2,12 @@ The package assists with going from a forecast dataset to a collection of valid,
 
 ## Relevant code and packages
 
+- https://github.com/csiro-dcfp/pangeo_hpc
 - https://github.com/dougiesquire/unseen_bushfires
 - https://github.com/dougiesquire/hydro_tasmania/tree/main/2020
 - [ClimPred](https://climpred.readthedocs.io/en/stable/)
 - [xks](https://github.com/dougiesquire/xks): xarray-compatible Kolmogorov-Smirnov testing in 1D and 2D
-- [ACS indices](https://github.com/AusClimateService/indices) 
+- [ACS indices](https://github.com/AusClimateService/indices)
 
 ## Relevant papers
 
@@ -34,7 +35,11 @@ cluster.scale(cores=32)
 You can also use [`climtas.nci.GadiClient()`](https://climtas.readthedocs.io/en/stable/nci.html#climtas.nci.GadiClient) following
 [these instructions](https://coecms-training.github.io/parallel/dask-batch.html#dask-clients).
 
-## Data
+## Observational data
+
+AGDC at `/g/data/zv2/agcd/v2`
+
+## CAFE data
 
 Project `xv83` on NCI (zarr format).
 
