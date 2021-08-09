@@ -37,7 +37,8 @@ You can also use [`climtas.nci.GadiClient()`](https://climtas.readthedocs.io/en/
 
 ## Observational data
 
-AGDC at `/g/data/zv2/agcd/v2`
+`/g/data/xv83/observations/`  
+`/g/data/zv2/agcd/v2`
 
 ## CAFE data
 
