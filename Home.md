@@ -8,6 +8,7 @@ The package assists with going from a forecast dataset to a collection of valid,
 - [ClimPred](https://climpred.readthedocs.io/en/stable/)
 - [xks](https://github.com/dougiesquire/xks): xarray-compatible Kolmogorov-Smirnov testing in 1D and 2D
 - [ACS indices](https://github.com/AusClimateService/indices)
+- https://github.com/cgevans/scikits-bootstrap
 
 ## Relevant papers
 
@@ -43,9 +44,6 @@ You can also use [`climtas.nci.GadiClient()`](https://climtas.readthedocs.io/en/
 ## CAFE data
 
 Project `xv83` on NCI (zarr format).
-
-There's a subset of the full dataset just for playing around at (for example):  
-`/g/data/xv83/ds0092/CAFE/forecasts/f6/WIP/c5-d60-pX-f6-19841101/ZARR/atmos_isobaric_daily.zarr.zip`
 
 The complete dataset is at `/g/data/xv83/dcfp/CAFE-f6` (don't use May start dates prior to 1987 as they are still running).  
 
@@ -83,9 +81,17 @@ because you need to decide how to handle/modify the lead_time coordinate
 
 Returns a mask (to remove gird points that fail the test) or a test statistic/s for each grid point corresponding to different alpha levels (e.g. 0.99, 0.95) that a mask could be created from.
 
-Dougie's paper uses the Kolmogorov–Smirnov test statistic (the 1D function comes from SciPy, the 2D he wrote himself) to test the similarity between the observational and forecast distributions. Other papers apply the Multiple-moment test (1D only). It may be possible to use [xclim](https://xclim.readthedocs.io/en/stable/_modules/xclim/analog.html) for the KS test calculation once [this issue](https://github.com/Ouranosinc/xclim/issues/743) is resolved, otherwise [xks](https://github.com/dougiesquire/xks) could be incorporated into this unseen package. For a 1D KS test there's a formula to determine the confidence interval. For the 2D test you need to use bootstrapping to find the confidence interval (i.e. you take many sub-samples of the forecast data - each sub-sample has the same size as the observations - and calculate a KS value for each sub-sample). 
+##### Distribution tests
+
+Dougie's paper uses the Kolmogorov–Smirnov test statistic (the 1D function comes from SciPy, the 2D he wrote himself) to test the similarity between the observational and forecast distributions. Other papers apply the Multiple-moment test (1D only), or we could use scipy implementation of the [Anderson-Darling test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.anderson_ksamp.html). It may be possible to use [xclim](https://xclim.readthedocs.io/en/stable/_modules/xclim/analog.html) for the KS test calculation once [this issue](https://github.com/Ouranosinc/xclim/issues/743) is resolved, otherwise [xks](https://github.com/dougiesquire/xks) could be incorporated into this unseen package. For a 1D KS test there's a formula to determine the confidence interval. For the 2D test you need to use bootstrapping to find the confidence interval (i.e. you take many sub-samples of the forecast data - each sub-sample has the same size as the observations - and calculate a KS value for each sub-sample). 
+
+Need to calculate test scores for each lead time separately (because model can drift away from initial state).
+
+##### Correlation tests
 
 Because all the ensemble members start from the same point, they are also correlated (i.e. not independent) for n lead times. For instance, lead times < 30 months might have a correlation higher than some threshold, so you'd would exclude all lead times < 30 months from your analysis. 
+
+##### Issues
 
 An issue is data selection where you want the same number of samples for each lead time (e.g. for a dataset where 10-year forecasts are initiated every year from 2005-2020, you don't get full overlap until 2014). Dougie has written a function `stack_super_ensemble` to subset the overlap data, but it's inefficient.
 
