@@ -43,9 +43,15 @@ You can also use [`climtas.nci.GadiClient()`](https://climtas.readthedocs.io/en/
 
 ## CAFE data
 
-Project `xv83` on NCI (zarr format).
+Code for model run: https://github.com/csiro-dcfp/cm-forecasts
 
-The complete dataset is at `/g/data/xv83/dcfp/CAFE-f6` (don't use May start dates prior to 1987 as they are still running).  
+The raw netcdf files produced by the model are sent to tape when the model is run. To access the 2020-11 forecasts (for instance) you need to be a member of the v14 project:
+```
+$ mdss -P v14 dmls -l f6/c5-d60-pX-f6-20201101
+```
+Code for post-processing (Zarr conversion): https://github.com/csiro-dcfp/post-processing
+
+The post-processed data is stored at `/g/data/xv83/dcfp/CAFE-f6`.  
 
 The control run that the simulation branched from (`c5`), data assimilation method (`d60`), perturbation method (`pX`) are indicated. They are the defining features of the `f5` dataset.
 
