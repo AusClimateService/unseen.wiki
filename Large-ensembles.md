@@ -1,12 +1,3 @@
-## Questions
-
-For extremes of differing temporal and spatial scales [footnote], how large does the ensemble need to be (or more precisely, how many samples do you need to have) to get an accurate estimate of the rarity of a particular event? (Or if not a direct estimate, how large does your sample need to be so that statistical methods for estimating extreme value distributions have sufficiently small uncertainty?) 
-
-_You could investigate this by repeatedly sub-sampling your full sample. You would hope that as you increase the size of the sub-samples the rarity estimate would start to converge. If not, your sample probably isn't large enough._
-
-[footnote] Multi-variate / compound extreme analyses would also require more samples than univariate. 
-
-
 ## Datasets
 
 Summary: While decadal forecasting datasets aren't designed with UNSEEN analysis in mind, they tend to be larger (in terms of the number of times they simulate today +/- 10 years) than regular "large ensembles" of historical-into-future (e.g. 1850-2100) runs due to the multiple initial dates. CAFE is possibly the largest decadal forecasting ensemble available. The trade off is the relatively coarse resolution (so you're limited to certain, broad spatial extent extremes) as compared to high resolution efforts such as Weather@Home. An option would be to apply a downscaling technique (statistical or dynamical) to the large coarse resolution ensembles.  
