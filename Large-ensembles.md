@@ -1,6 +1,6 @@
 ## Datasets
 
-Summary: While decadal forecasting datasets aren't designed with UNSEEN analysis in mind, they tend to be larger (in terms of the number of times they simulate today +/- 10 years) than regular "large ensembles" of historical-into-future (e.g. 1850-2100) runs due to the multiple initial dates. CAFE is possibly the largest decadal forecasting ensemble available. The trade off is the relatively coarse resolution (so you're limited to certain, broad spatial extent extremes) as compared to high resolution efforts such as Weather@Home. An option would be to apply a downscaling technique (statistical or dynamical) to the large coarse resolution ensembles.  
+Summary: While decadal forecasting datasets aren't designed with UNSEEN analysis in mind, they tend to be larger (in terms of the number of times they simulate today +/- 10 years) than regular "large ensembles" of historical-into-future (e.g. 1850-2100) runs due to the multiple initial dates. CAFE is possibly the largest decadal forecasting ensemble available. The trade off is the relatively coarse resolution (so you're limited to certain, broad spatial extent extremes) as compared to high resolution efforts such as Weather@Home.
 
 [Deser et al (2020)](https://doi.org/10.1038/s41558-020-0731-2) is the latest overview paper on the history and future of large ensemble science.
 
