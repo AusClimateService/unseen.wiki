@@ -1,6 +1,6 @@
 ## Regions
 
-The Australian Bureau of Agricultural and Resource Economics and Sciences (ABARES) defines a set of Australian broadacre zones and regions. (Download shapefiles [here](https://www.agriculture.gov.au/abares/research-topics/surveys/farm-survey-data).)
+The Australian Bureau of Agricultural and Resource Economics and Sciences (ABARES) defines a set of Australian broadacre zones and regions. (Download shapefiles [here](https://www.agriculture.gov.au/abares/research-topics/surveys/farm-survey-data).) They are referred to as the Australian Agricultural and Grazing Industries Survey (AAGIS) zones and regions (see [here](https://www.awe.gov.au/abares/research-topics/surveys/farm-definitions-methods#regions)).
 
 From the ABARES regions we define three regions on the CAFE grid.
 See [`ag_regions.ipynb`](https://github.com/AusClimateService/unseen/blob/master/notebooks/ag_regions.ipynb).
