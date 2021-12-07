@@ -1,3 +1,41 @@
+# Installation
+
+The following packages are dependencies:
+- cftime
+- cmdline_provenance
+- dask
+- dask-jobqueue
+- geopandas
+- gitpython
+- matplotlib
+- netCDF4
+- numpy
+- pyyaml
+- regionmask
+- scipy
+- xarray
+- xclim
+- xskillscore
+- zarr
+- ... plus xks if you're doing similarity testing
+
+All these libraries (except xks) can be installed via conda.
+To create a new environment with all the libraries installed,
+use either of the following commands
+(the `environment.yml` file includes other useful libraries
+such as pytest, cartopy and jupyter): 
+
+```bash
+$ conda create -n unseen cftime cmdline_provenance dask dask-jobqueue ...
+```
+or
+```bash
+
+```
+
+
+      
+
 # Config files
 
 ## Dask
