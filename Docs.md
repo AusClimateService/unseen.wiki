@@ -1,45 +1,28 @@
 # Installation
 
-The following packages are dependencies:
-- cftime
-- cmdline_provenance
-- dask
-- dask-jobqueue
-- geopandas
-- gitpython
-- matplotlib
-- netCDF4
-- numpy
-- pytest
-- pyyaml
-- regionmask
-- scipy
-- xarray
-- xclim
-- xskillscore
-- zarr
-- ... plus xks if you're doing similarity testing
+The following packages are dependencies: 
+```
+cftime cmdline_provenance dask dask-jobqueue geopandas gitpython matplotlib netCDF4 numpy pytest pyyaml regionmask scipy xarray xclim xskillscore zarr
+```
+... plus `xks` if you're doing similarity testing.
 
-All these libraries (except xks) can be installed via conda.
+All these libraries (except `xks`) can be installed via conda.
 To create a new environment with all the libraries installed,
 use either of the following commands: 
 
 ```bash
 $ conda create -n unseen cftime cmdline_provenance dask dask-jobqueue ...
-```
-or
-```bash
 $ conda env create -f environment.yml
 ```
 
 The `environment.yml` file includes other useful analysis libraries
 such as cartopy and jupyter.
 
-The xks package is only needed for similarity testing
+The `xks` package is only needed for similarity testing
 (i.e. when using [`similarity.py`](https://github.com/AusClimateService/unseen/blob/master/unseen/similarity.py)).
 It isn't available on PyPI,
 so in order to install it in your environment you'll need to clone
-the xks repository and pip install as follows:
+the `xks` repository and pip install as follows:
 
 ```bash
 $ git clone https://github.com/dougiesquire/xks
@@ -47,7 +30,69 @@ $ cd xks
 $ pip install .
 ```
 
+# Module index
+
+Key functions for UNSEEN analysis are contained within the modules listed below.
+A number can also be run as command line programs.
+For example, once you've pip installed the unseen package,
+the `bias_correction.py` module can be run as a command line program
+by simply running `bias_correction` at the command line
+(use the `-h` option for details).
+
+#### `array_handling.py`
+Functions for array handling and manipulation:
+- `stack_by_init_date`: Stack time series array in initial date / lead time format  
+- `reindex_forecast`: Switch out lead_time axis for time axis (or vice versa) in a forecast dataset  
+- `time_to_lead`: Convert from time to (a newly created) lead_time dimension
+
+#### `bias_correction.py` 
+Functions (and command line program) for bias correction:
+- `get_bias`: Calculate forecast bias
+- `remove_bias`: Remove model bias
+
+#### `boostrap.py`
+Utilities for repeated random sampling:
+- `n_random_resamples`: Repeatedly randomly resample from provided xarray objects and return the results of the subsampled dataset passed through a provided function
+
+#### `dask_setup.py`
+Setup dask scheduling client:
+- `launch_client`: Launch a dask client
+
+#### `fileio.py`
+Functions and command line program for file I/O:
+- `open_file`: create an xarray dataset from a single netCDF or zarr file, with many processing options (spatial/temporal selection and aggregation, unit conversion, etc)
+- `open_mfzarr`: open multiple zarr files
+- `open_mfforecast`: open multi-file forecast
+- `get_new_log`: generate command log for output file
+- `to_zarr`: write to zarr file
+
+#### `general_utils.py`
+General utility functions:
+- `convert_units`: Convert units
+
+#### `independence.py`
+Functions and command line program for independence testing
+
+#### `indices.py`
+Climate indices:
+- `calc_drought_factor`: Calculate the Drought Factor index
+- `calc_FFDI`: Calculate the McArthur Forest Fire Danger Index
+- `calc_wind_speed`: Calculate wind speed
+- `fit_gev`: Fit a GEV
+
+#### `similarity.py` 
+Funcitons and command line program for similarity testing:
+- `univariate_ks_test`: Univariate KS test
+
+#### `spatial_selection.py`
+Functions for spatial selection (point, box and shapefile)
+
+#### `time_utils.py`
+Utilities for working with time axes and values
+
 # Configuration files
+
+## Data file metadata
 
 The `config/` directory contains a series of YAML files
 that describe changes that need to be made to the metadata
@@ -81,47 +126,29 @@ round_coords:
   - lat
 ```
 
-## plot params
+## Plotting parameters
 
 system-wide Matplotlib runtime configuration file, which is called matplotlibrc. When we import Matplotlib, it uses this file to set the default characteristics of the plot. We can find it on our system by running this command:
 
-```
+```python
 import matplotlib as mpl
 mpl.matplotlib_fname()
 ```
-```
+```python
 general_utils.set_plot_params(config_file)
 ```
 
-# Key functions
+```yaml
+axes.titlesize     : xx-large ## fontsize of title
+axes.labelsize     : x-large  ## fontsize of the x and y labels
+xtick.labelsize    : large    ## fontsize of the tick labels
+ytick.labelsize    : large    ## fontsize of the tick labels
+legend.fontsize    : x-large  ## fontsize for legend
+```
 
-Key functions for UNSEEN analysis are contained within the modules listed below.
-A number can also be run as command line programs
-(e.g. once you've pip installed the unseen package,
-the bias_correction.py module can be run as a command line program
-by simply running `bias_correction` at the command line
-(use the `-h` option for details).
+## Dask
 
-#### `array_handling.py`
-Functions for array handling and manipulation:
-- `stack_by_init_date`: Stack time series array in initial date / lead time format  
-- `reindex_forecast`: Switch out lead_time axis for time axis (or vice versa) in a forecast dataset  
-- `time_to_lead`: Convert from time to (a newly created) lead_time dimension
-
-#### `bias_correction.py` 
-Functions (and command line program) for bias correction:
-- `get_bias`: Calculate forecast bias
-- `remove_bias`: Remove model bias
-
-#### `boostrap.py`
-Utilities for repeated random sampling:
-- `n_random_resamples`: Repeatedly randomly resample from provided xarray objects and return the results of the subsampled dataset passed through a provided function
-
-#### `dask_setup.py`
-Setup dask scheduling client:
-- `launch_client`: Launch a dask client
-
-The contents of the YAML file passed to `launch_client` might look something like
+The contents of the YAML file passed to `dask_setup.launch_client` might look something like
 the following for a local cluster, PBS Cluster (e.g. on NCI) and SLURM Cluster respectively:
 
 ```yaml
@@ -156,35 +183,3 @@ SLURMCluster:
 In other words, the YAML files contain the keyword arguments for
 `dask.distributed.LocalCluster`, `dask_jobqueue.PBSCluster`
 or `dask_jobqueue.SLURMCluster`.
-
-#### `fileio.py`
-Functions and command line program for file I/O:
-- `open_file`: create an xarray dataset from a single netCDF or zarr file, with many processing options (spatial/temporal selection and aggregation, unit conversion, etc)
-- `open_mfzarr`: open multiple zarr files
-- `open_mfforecast`: open multi-file forecast
-- `get_new_log`: generate command log for output file
-- `to_zarr`: write to zarr file
-
-#### `general_utils.py`
-General utility functions:
-- `convert_units`: Convert units
-
-#### `independence.py`
-Functions and command line program for independence testing
-
-#### `indices.py`
-Climate indices:
-- `calc_drought_factor`: Calculate the Drought Factor index
-- `calc_FFDI`: Calculate the McArthur Forest Fire Danger Index
-- `calc_wind_speed`: Calculate wind speed
-- `fit_gev`: Fit a GEV
-
-#### `similarity.py` 
-Funcitons and command line program for similarity testing:
-- `univariate_ks_test`: Univariate KS test
-
-#### `spatial_selection.py`
-Functions for spatial selection (point, box and shapefile)
-
-#### `time_utils.py`
-Utilities for working with time axes and values
