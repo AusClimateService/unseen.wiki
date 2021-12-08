@@ -94,14 +94,18 @@ Utilities for working with time axes and values
 
 ## Data file metadata
 
-The `config/` directory contains a series of YAML files
-that describe changes that need to be made to the metadata
-associated with different datasets.
-(The configuration files can be passed to `fileio.open_file()`.)
- 
-The valid keys are `rename`, `drop_coords`, `round_coords` and `units`.
+When reading an input file using `fileio.open_file`
+you can use the `metadata_file` keyword argument to pass
+a YAML file specifying required file metadata changes.
+
+The valid keys for the YAML file are `rename`, `drop_coords`, `round_coords` and `units`.
 At the very least,
-these configuration files are used to enforce standard variable names: lat, lon, time
+these configuration files are used to enforce standard variable names: `lat`, `lon`, `time`.
+For example,
+the following YAML file renames a bunch of variables,
+adds a missing units attribute,
+deletes some unneeded coordinates,
+and rounds coordinate values.
 
 ```yaml
 rename:
@@ -125,6 +129,10 @@ drop_coords:
 round_coords:
   - lat
 ```
+
+The `config/` directory contains a series of YAML files
+that describe changes that need to be made to the metadata
+associated with different datasets.
 
 ## Plotting parameters
 
