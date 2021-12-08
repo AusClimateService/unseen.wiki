@@ -166,24 +166,25 @@ Functions and command line program for file I/O:
 - `to_zarr`: write to zarr file
 
 #### `general_utils.py`
+General utility functions:
 - `convert_units`: Convert units
 
-#### `independence.py` (command line program)
-- Utilities for independence testing
+#### `independence.py`
+Functions and command line program for independence testing
 
 #### `indices.py`
+Climate indices:
 - `calc_drought_factor`: Calculate the Drought Factor index
 - `calc_FFDI`: Calculate the McArthur Forest Fire Danger Index
 - `calc_wind_speed`: Calculate wind speed
 - `fit_gev`: Fit a GEV
 
-#### `similarity.py` (command line program)
+#### `similarity.py` 
+Funcitons and command line program for similarity testing:
 - `univariate_ks_test`: Univariate KS test
 
 #### `spatial_selection.py`
-- Utilities for spatial selection (point, box and shapefile)
+Functions for spatial selection (point, box and shapefile)
 
 #### `time_utils.py`
-- Utilities for working with time axes and values
-
- 
+Utilities for working with time axes and values
