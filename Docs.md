@@ -35,6 +35,17 @@ $ conda env create -f environment.yml
 The `environment.yml` file includes other useful analysis libraries
 such as cartopy and jupyter.
 
+The xks package is only needed for similarity testing
+(i.e. when using [`similarity.py`](https://github.com/AusClimateService/unseen/blob/master/unseen/similarity.py)).
+It isn't available on PyPI,
+so in order to install it in your environment you'll need to clone
+the xks repository and pip install as follows:
+
+```bash
+$ git clone https://github.com/dougiesquire/xks
+$ cd xks
+$ pip install .
+```
 
 # Config files
 
@@ -139,34 +150,48 @@ general_utils.set_plot_params(config_file)
 
 # Key functions
 
-array_handling.py
-- reindex_forecast: Switch out lead_time axis for time axis (or vice versa) in a forecast dataset
+`array_handling.py`
+- `stack_by_init_date`: Stack time series array in initial date / lead time format 
+- `reindex_forecast`: Switch out lead_time axis for time axis (or vice versa) in a forecast dataset
+- `time_to_lead`: Convert from time to (a newly created) lead_time dimension
 
-bias_correction.py
-- get_bias: Calculate forecast bias
-- remove_bias: Remove model bias
+`bias_correction.py` (command line program)
+- `get_bias`: Calculate forecast bias
+- `remove_bias`: Remove model bias
 
-boostrap.py
--  n_random_resamples: Repeatedly randomly resample from provided xarray objects and return the results of the subsampled dataset passed through a provided function
+`boostrap.py`
+- `n_random_resamples`: Repeatedly randomly resample from provided xarray objects and return the results of the subsampled dataset passed through a provided function
 
-dask_setup.py
-- launch_client: Launch a dask client
+`dask_setup.py`
+- `launch_client`: Launch a dask client
 
-fileio.py 
-- open_file: create an xarray dataset from an input nc or zarr file **give extended description
-- open_mfzarr: open multiple zarr files
-- open_mfforecast: open multi-file forecast
-- get_new_log: generate command log for output file
-- to_zarr: write to zarr file
+`fileio.py`
+- `open_file`: create an xarray dataset from a single netCDF or zarr file, with many processing options (spatial/temporal selection and aggregation, unit conversion, etc)
+- `open_mfzarr`: open multiple zarr files
+- `open_mfforecast`: open multi-file forecast
+- `get_new_log`: generate command log for output file
+- `to_zarr`: write to zarr file
 
-general_utils.py
-- convert_units
+`general_utils.py`
+- `convert_units`: Convert units
 
-indices.py
+`independence.py` (command line program)
+- Utilities for independence testing
 
-similarity_testing.py
+`indices.py`
+- `calc_drought_factor`: Calculate the Drought Factor index
+- `calc_FFDI`: Calculate the McArthur Forest Fire Danger Index
+- `calc_wind_speed`: Calculate wind speed
+- `fit_gev`: Fit a GEV
 
-independence_testing.py
+`similarity.py` (command line program)
+- `univariate_ks_test`: Univariate KS test
+
+`spatial_selection.py`
+- Utilities for spatial selection (point, box and shapefile)
+
+`time_utils.py`
+- Utilities for working with time axes and values
 
 # Workflows
 
