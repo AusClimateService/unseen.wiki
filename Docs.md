@@ -10,6 +10,7 @@ The following packages are dependencies:
 - matplotlib
 - netCDF4
 - numpy
+- pytest
 - pyyaml
 - regionmask
 - scipy
@@ -21,20 +22,19 @@ The following packages are dependencies:
 
 All these libraries (except xks) can be installed via conda.
 To create a new environment with all the libraries installed,
-use either of the following commands
-(the `environment.yml` file includes other useful libraries
-such as pytest, cartopy and jupyter): 
+use either of the following commands: 
 
 ```bash
 $ conda create -n unseen cftime cmdline_provenance dask dask-jobqueue ...
 ```
 or
 ```bash
-
+$ conda env create -f environment.yml
 ```
 
+The `environment.yml` file includes other useful analysis libraries
+such as cartopy and jupyter.
 
-      
 
 # Config files
 
