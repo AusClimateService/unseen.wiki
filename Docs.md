@@ -98,14 +98,17 @@ When reading an input file using `fileio.open_file`
 you can use the `metadata_file` keyword argument to pass
 a YAML file specifying required file metadata changes.
 
-The valid keys for the YAML file are `rename`, `drop_coords`, `round_coords` and `units`.
-At the very least,
-these configuration files are used to enforce standard variable names: `lat`, `lon`, `time`.
+The valid keys for the YAML file are
+`rename`, `drop_coords`, `round_coords` and `units`.
+The `rename` key is typically used to enforce standard variable names
+(`lat`, `lon` and `time` are required by many functions).
 For example,
-the following YAML file renames a bunch of variables,
+the following YAML file renames a bunch of variables
+(including `lat`, `lon` and `time`),
 adds a missing units attribute,
 deletes some unneeded coordinates,
-and rounds coordinate values.
+and rounds coordinate values 
+(see `fileio.fix_metadata` for details).
 
 ```yaml
 rename:
@@ -132,31 +135,12 @@ round_coords:
 
 The `config/` directory contains a series of YAML files
 that describe changes that need to be made to the metadata
-associated with different datasets.
-
-## Plotting parameters
-
-system-wide Matplotlib runtime configuration file, which is called matplotlibrc. When we import Matplotlib, it uses this file to set the default characteristics of the plot. We can find it on our system by running this command:
-
-```python
-import matplotlib as mpl
-mpl.matplotlib_fname()
-```
-```python
-general_utils.set_plot_params(config_file)
-```
-
-```yaml
-axes.titlesize     : xx-large ## fontsize of title
-axes.labelsize     : x-large  ## fontsize of the x and y labels
-xtick.labelsize    : large    ## fontsize of the tick labels
-ytick.labelsize    : large    ## fontsize of the tick labels
-legend.fontsize    : x-large  ## fontsize for legend
-```
+associated with a number of different datasets.
 
 ## Dask
 
-The contents of the YAML file passed to `dask_setup.launch_client` might look something like
+When launching a dask client using `dask_setup.launch_client` a configuration YAML file is required.
+These files might look something like
 the following for a local cluster, PBS Cluster (e.g. on NCI) and SLURM Cluster respectively:
 
 ```yaml
