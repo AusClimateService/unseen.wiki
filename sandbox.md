@@ -32,9 +32,20 @@ def plot_seasonality(df):
     plt.xticks(months, xlabels)
 
 
-def get_da(var, model_name, init_date, ensemble):
-    """Get data for circulation plot"""
+def get_dcpp_da(infile_list, row, init_year_offset=0, ensemble_reset=False):
+    """Get DCPP data for circulation plot"""
 
+    init_year = int(row['init_date'].strftime('%Y')) + init_year_offset
+    ensemble = int(row['ensemble']) + 1
+    end_date = row['event_time']
+
+    if ensemble_reset:
+        if ensemble > 10:
+            ensemble = ensemble - 10
+            init = 2
+        else:
+            init = 1
+        
     infiles = glob.glob(f'/g/data/oi10/replicas/CMIP6/DCPP/*/{model_name}/dcppA-hindcast/s{init_date}-r{ensemble}i1p1f1/day/pr/*/*/*.nc')
     infiles.sort()
     ds = fileio.open_dataset(infiles, variables=[var])
@@ -50,23 +61,22 @@ def get_da(var, model_name, init_date, ensemble):
 def plot_circulation(
     start_date,
     end_date,
-    n_events,
-    model,
+    top_n_events,
+    color_file_list=None
     color_var=None,
-    contour_var=None
+    contour_file_list=None,
+    contour_var=None,
 ):
-    """Plot the mean circulation for an event"""
+    """Plot the mean circulation for the n most extreme events"""
 
     fig = plt.figure(figsize=[10, 17])
     map_proj=ccrs.PlateCarree(central_longitude=180)
 
     plotnum = 1
-    for index, row in ranked_events.head(n=n_events).iterrows():
-        ax = fig.add_subplot(n_events, 1, plotnum, projection=map_proj)
+    for index, row in ranked_events.head(n=top_n_events).iterrows():
+        ax = fig.add_subplot(top_n_events, 1, plotnum, projection=map_proj)
     
-        init_date = int(row['init_date'].strftime('%Y'))
-        ensemble = int(row['ensemble']) + 1
-        end_date = row['event_time']
+
 
         start_datetime = datetime.datetime.strptime(end_date, "%Y-%m-%d") - datetime.timedelta(days=14)
         start_date = start_datetime.strftime("%Y-%m-%d")
