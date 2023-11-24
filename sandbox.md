@@ -39,6 +39,8 @@ def get_dcpp_da(infile_list, row, init_year_offset=0, ensemble_reset=False):
     ensemble = int(row['ensemble']) + 1
     end_date = row['event_time']
 
+    grep = f's{init_date}-r{ensemble}i{init}'
+
     if ensemble_reset:
         if ensemble > 10:
             ensemble = ensemble - 10
