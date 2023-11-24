@@ -3,6 +3,7 @@ process.py
 
 """Functions for a process based analysis"""
 
+import re
 from collections import Counter
 import calendar
 import datetime
@@ -32,25 +33,34 @@ def plot_seasonality(df):
     plt.xticks(months, xlabels)
 
 
+def get_run(file):
+    """Get the model run information from a CMIP6 file path"""
+
+    match = re.search('r.i.p.f.', file)
+    try:
+        run = match.group()
+    except AttributeError:
+        match = re.search('r..i.p.f.', file)
+        run = match.group()
+        
+    return run
+
+
 def get_dcpp_da(infile_list, row, init_year_offset=0, ensemble_reset=False):
     """Get DCPP data for circulation plot"""
 
     init_year = int(row['init_date'].strftime('%Y')) + init_year_offset
-    ensemble = int(row['ensemble']) + 1
+    ensemble_index = int(row['ensemble']) + 1
     end_date = row['event_time']
 
-    grep = f's{init_date}-r{ensemble}i{init}'
-
-    if ensemble_reset:
-        if ensemble > 10:
-            ensemble = ensemble - 10
-            init = 2
-        else:
-            init = 1
-        
-    infiles = glob.glob(f'/g/data/oi10/replicas/CMIP6/DCPP/*/{model_name}/dcppA-hindcast/s{init_date}-r{ensemble}i1p1f1/day/pr/*/*/*.nc')
-    infiles.sort()
-    ds = fileio.open_dataset(infiles, variables=[var])
+    runs = list(map(get_run, infile_list))
+    ensemble_labels = []
+    for run in runs:
+        if not run in ensemble_labels:
+            ensemble_labels.append(run)
+    target = f's{init_date}-{ensmeble_labels[ensemble_index]}'
+    target_files = list(filter(lambda x: target in x, infile_list))
+    ds = xr.open_mfdataset(target_files)
     da = ds.sel({'time': slice(start_date, end_date)})[var]
     da = xc.units.convert_units_to(da, 'mm d-1')
 
